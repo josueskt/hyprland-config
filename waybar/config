@@ -1,0 +1,98 @@
+{
+	"layer": "top",
+	"modules-left": ["custom/launcher","cpu","memory","tray"],
+	"modules-right": ["backlight","custom/mic", "pulseaudio","clock", "battery","custom/power"],
+
+
+      "custom/launcher": {
+        "format": " ",
+        "on-click": "rofi -show drun",
+        "on-click-right": "killall rofi"
+    },
+	
+"pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " Muted",
+    "format-icons": {
+        "headphone": "",
+        "default": ["", "", ""]
+    },
+    "scroll-step": 5,
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "~/.config/rofi/audo.sh"
+},
+"custom/mic": {
+  "format": "{}",
+  "exec": "~/.config/waybar/scripts/mic-status.sh",
+  "interval": 2,
+  "return-type": "json",
+  "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+}
+,
+
+    "river/tags": {
+		"num-tags": 6
+    },
+	"network": {
+		"tooltip": false,
+		"format-wifi": "  {essid}",
+		"format-ethernet": ""
+	},
+	"backlight": {
+    "format": " {percent}%",
+    "format-icons": ["", ""],
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "tooltip": false
+},
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 2
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+	"tray":{
+		"icon-size":18,
+		"spacing": 10
+	},
+   "clock": {
+    "format": " {:%H:%M}",
+    "tooltip-format": " {:%d/%m/%Y}"
+},
+    "cpu": {
+        "interval": 15,
+        "format": " {}%",
+        "max-length": 10
+    },
+    "memory": {
+        "interval": 30,
+        "format": " {}%",
+        "max-length": 10
+    },
+
+    "custom/power":{
+        "format": " ",
+        "on-click": "bash ~/.config/rofi/leave/leave.sh"
+    },
+    "custom/audio_devices": {
+  "tooltip": false,
+  "menu": true,
+  "exec": "~/.config/waybar/audio-menu.sh",
+  "return-type": "json",
+  "interval": 0
+},
+    "custom/updates":{
+        "format": "{} Update(s)",
+        "exec": "checkupdates | wc -l",
+        "exec-if": "[[ $(checkupdates | wc -l) != 0 ]]",
+        "interval": 15,
+        "on-click": "alacritty -e paru -Syu && notify-send 'The system has been updated' "
+    }
+
+}
